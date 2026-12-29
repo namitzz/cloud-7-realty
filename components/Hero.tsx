@@ -46,14 +46,14 @@ export default function Hero() {
       >
         {/* Mobile video */}
         <source
-          src="/mobile.mp4"
+          src="/hero-mobile.mp4"
           type="video/mp4"
           media="(max-width: 640px)"
         />
 
         {/* Desktop / tablet video */}
         <source
-          src="/Cloud 7.mp4"
+          src="/hero-desktop.mp4"
           type="video/mp4"
           media="(min-width: 641px)"
         />

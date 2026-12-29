@@ -88,7 +88,7 @@ export async function getImagesFromFolder(
      * 2️⃣ Find matching folder
      */
     const target = folders.find(
-      (f) => normalize(f.name) === normalize(folderName)
+      (f) => normalize(f.name ?? "") === normalize(folderName)
     );
 
     if (!target?.id) {
@@ -117,7 +117,7 @@ export async function getImagesFromFolder(
     /**
      * 4️⃣ Convert to PROXY URLs (important!)
      */
-    const images = files.map((file) => `/api/image?id=${file.id}`);
+    const images = files.map((file) => `/api/image/?id=${file.id}`);
 
     console.log("🎉 DRIVE OK →", folderName, images.length);
 

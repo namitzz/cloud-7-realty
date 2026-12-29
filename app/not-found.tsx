@@ -46,8 +46,8 @@ export default function NotFound() {
               Looking for something specific?
             </p>
             <div className="flex flex-wrap gap-4 justify-center text-sm">
-              <Link href="/projects" className="text-accent hover:underline">
-                Projects
+              <Link href="/areas" className="text-accent hover:underline">
+                Areas
               </Link>
               <Link href="/about" className="text-accent hover:underline">
                 About Us

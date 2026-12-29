@@ -1,4 +1,5 @@
 import { PropertyStatus } from "@/lib/data";
+import { formatPrice } from "@/lib/format";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -33,8 +34,6 @@ export default function PropertyCard({
   const displayImage =
     images?.[0] || imageUrl || coverImage || "/placeholder.jpg";
 
-  console.log("IMAGE URL →", displayImage);
-
   const statusColors: Record<PropertyStatus, string> = {
     Buy: "bg-green-500",
     Rent: "bg-blue-500",
@@ -54,7 +53,6 @@ export default function PropertyCard({
           src={displayImage}
           alt={title}
           fill
-          unoptimized
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
         />
@@ -77,7 +75,7 @@ export default function PropertyCard({
       <div className="p-5 sm:p-6">
         <div className="flex items-center gap-3 mb-3">
           <span className="font-bold text-2xl sm:text-3xl text-luxury-gold">
-            ₹{price}
+            {formatPrice(price)}
           </span>
           {displaySize && (
             <>

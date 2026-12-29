@@ -2,14 +2,41 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { CONTACT } from "@/lib/contact";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = {
-  title: "Cloud Seven Realty - Premium Projects & Properties",
+  metadataBase: new URL(SITE_URL),
+  title: "Property for Sale & Rent in Srinagar, Kashmir - Cloud Seven Realty",
   description:
-    "Discover premium real estate projects and properties with Cloud Seven Realty. Verified titles, on-ground team, and instant WhatsApp support.",
-  keywords: ["real estate", "properties", "projects", "land", "buy", "rent"],
+    "Houses, land, shops and commercial space for sale and rent in Srinagar and across Jammu & Kashmir. Verified titles, on-ground team, and WhatsApp support.",
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_IN",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+  },
+  twitter: { card: "summary_large_image" },
+};
+
+// Business details in the format Google reads
+const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "RealEstateAgent",
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo.png`,
+  image: `${SITE_URL}/og-image.jpg`,
+  telephone: `+91${CONTACT.phones[0]}`,
+  email: CONTACT.emails[0],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Srinagar",
+    addressRegion: "Jammu & Kashmir",
+    addressCountry: "IN",
+  },
 };
 
 export default function RootLayout({
@@ -56,6 +83,10 @@ export default function RootLayout({
       </head>
 
       <body className="font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }}
+        />
         <Navbar />
 
         {/* ✅ Default site background (AUTO) */}

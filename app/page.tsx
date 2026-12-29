@@ -4,6 +4,11 @@ import Hero from "@/components/Hero";
 import Testimonials from "@/components/Testimonials";
 import TrustStrip from "@/components/TrustStrip";
 import { getFeaturedProperties } from "@/lib/data";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export const revalidate = 300; // 5 minutes
 

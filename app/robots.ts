@@ -1,16 +1,14 @@
-import { MetadataRoute } from 'next'
+import { SITE_URL } from "@/lib/site";
+import { MetadataRoute } from "next";
 
-export const dynamic = 'force-static'
- 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
-  
   return {
     rules: {
-      userAgent: '*',
-      allow: '/',
-      disallow: ['/api/', '/admin/'],
+      userAgent: "*",
+      // Property photos live under /api/image/, so they must stay crawlable.
+      allow: ["/", "/api/image/"],
+      disallow: "/api/",
     },
-    sitemap: `${baseUrl}/sitemap.xml`,
-  }
+    sitemap: `${SITE_URL}/sitemap.xml`,
+  };
 }

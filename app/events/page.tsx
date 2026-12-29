@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+// Not linked from the menu or indexed until there is content to show.
+export const metadata: Metadata = {
+  title: "Events - Cloud Seven Realty",
+  robots: { index: false },
+};
+
 export default function EventsPage() {
   return (
     <div className="relative overflow-hidden">

@@ -1,58 +1,61 @@
+import { getServiceAccountCredentials } from "@/lib/google/credentials";
 import { google } from "googleapis";
 import { NextResponse } from "next/server";
 
-const SHEET_ID = process.env.GOOGLE_SHEET_ID!;
-const SERVICE_ACCOUNT = JSON.parse(
-  process.env.GOOGLE_SERVICE_ACCOUNT_JSON!
-);
+const CONTACT_TAB = "Contacted Messages";
 
-// Sheet tabs
-const SHEET_TABS = {
-  contact: "Contacted Messages", // TAB 3 ✅
-};
+/**
+ * Clean a visitor-supplied value for the sheet. The leading apostrophe makes
+ * Sheets keep it as text, so "=..." can't run as a formula and phone numbers
+ * keep their "+" and leading zeros.
+ */
+function cell(value: unknown, maxLength: number): string {
+  const text = typeof value === "string" ? value.trim().slice(0, maxLength) : "";
+  return text && `'${text}`;
+}
 
 export async function POST(req: Request) {
+  let body;
   try {
-    const body = await req.json();
+    body = await req.json();
+  } catch {
+    body = null;
+  }
 
-    const {
-      name,
-      email = "",
-      phone,
-      message = "",
-      type = "contact",
-      timestamp,
-    } = body;
+  const name = cell(body?.name, 200);
+  const phone = cell(body?.phone, 50);
 
-    if (!name || !phone) {
-      return NextResponse.json(
-        { success: false, message: "Name and phone are required" },
-        { status: 400 }
-      );
-    }
+  if (!name || !phone) {
+    return NextResponse.json(
+      { success: false, message: "Name and phone are required" },
+      { status: 400 }
+    );
+  }
 
-    // Auth
+  try {
+    const spreadsheetId =
+      process.env.GOOGLE_SHEET_ID || process.env.GOOGLE_SHEETS_SPREADSHEET_ID;
+    if (!spreadsheetId) throw new Error("Missing GOOGLE_SHEET_ID");
+
     const auth = new google.auth.GoogleAuth({
-      credentials: SERVICE_ACCOUNT,
+      credentials: getServiceAccountCredentials(),
       scopes: ["https://www.googleapis.com/auth/spreadsheets"],
     });
-
     const sheets = google.sheets({ version: "v4", auth });
 
-    // Append to TAB 3
     await sheets.spreadsheets.values.append({
-      spreadsheetId: SHEET_ID,
-      range: `${SHEET_TABS.contact}!A1`,
+      spreadsheetId,
+      range: `${CONTACT_TAB}!A1`,
       valueInputOption: "USER_ENTERED",
       requestBody: {
         values: [
           [
-            new Date(timestamp || Date.now()).toLocaleString(),
+            new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }),
             name,
-            email,
+            cell(body.email, 200),
             phone,
-            message,
-            type,
+            cell(body.message, 5000),
+            "contact",
           ],
         ],
       },

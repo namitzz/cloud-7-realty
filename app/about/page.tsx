@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "About Us - Cloud Seven Realty",
   description: "Learn more about Cloud Seven Realty, your trusted partner in real estate with verified properties and professional service.",
+  alternates: { canonical: "/about/" },
 };
 
 export default function AboutPage() {

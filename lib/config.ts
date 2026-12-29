@@ -12,7 +12,9 @@ export const WHATSAPP_CONFIG = {
   // Default WhatsApp number - fallback when env var is not set
   DEFAULT_NUMBER: '+919906599038',
   // Get WhatsApp number from env or use default
-  getNumber: () => process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || WHATSAPP_CONFIG.DEFAULT_NUMBER,
+  // wa.me links need digits only, without the leading "+"
+  getNumber: () =>
+    (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || WHATSAPP_CONFIG.DEFAULT_NUMBER).replace(/\D/g, ''),
 } as const;
 
 /**

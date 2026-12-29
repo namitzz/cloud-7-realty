@@ -25,10 +25,12 @@ export default function EnquiryModal({
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setFailed(false);
 
     try {
       await fetch(APPS_SCRIPT_URL, {
@@ -48,6 +50,7 @@ export default function EnquiryModal({
       setFormData({ name: "", phone: "" });
     } catch (error) {
       console.error("Failed to submit enquiry:", error);
+      setFailed(true);
     } finally {
       setIsSubmitting(false);
     }
@@ -144,6 +147,13 @@ export default function EnquiryModal({
                 >
                   {isSubmitting ? "Sending..." : "Submit Enquiry"}
                 </button>
+
+                {failed && (
+                  <p role="alert" className="text-sm text-red-700">
+                    Sorry, that didn’t send. Please try again or use WhatsApp
+                    below.
+                  </p>
+                )}
               </form>
 
               {/* WhatsApp CTA */}

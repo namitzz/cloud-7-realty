@@ -75,8 +75,6 @@ export async function fetchPropertiesFromSheet(): Promise<SheetProperty[]> {
   ? await getImagesFromFolder(folderName)
   : [];
 
-console.log("DRIVE CHECK →", folderName, images.length, images);
-
 
       return {
         id: row[0]?.toString().trim() ?? "",

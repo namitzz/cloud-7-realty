@@ -4,9 +4,10 @@ import { getAllProperties } from "@/lib/data";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Properties - Cloud Seven Realty",
+  title: "Property for Sale & Rent in Srinagar - Cloud Seven Realty",
   description:
-    "Browse verified properties for buy, rent, and land with Cloud Seven Realty.",
+    "Browse houses, land, shops and commercial space for sale and rent in Srinagar and across Jammu & Kashmir.",
+  alternates: { canonical: "/properties/" },
 };
 
 export const revalidate = 300;

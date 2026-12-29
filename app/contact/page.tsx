@@ -1,5 +1,6 @@
 "use client";
 
+import { WHATSAPP_CONFIG } from "@/lib/config";
 import { useState } from "react";
 
 export default function ContactPage() {
@@ -11,26 +12,29 @@ export default function ContactPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setFailed(false);
 
     try {
-      await fetch("/api/lead", {
+      const res = await fetch("/api/lead/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
-          type: "contact",
-          timestamp: new Date().toISOString(),
         }),
       });
+
+      if (!res.ok) throw new Error(`Lead API returned ${res.status}`);
 
       setSubmitted(true);
       setFormData({ name: "", email: "", phone: "", message: "" });
     } catch (error) {
       console.error("Failed to submit contact form:", error);
+      setFailed(true);
     } finally {
       setIsSubmitting(false);
     }
@@ -133,6 +137,21 @@ export default function ContactPage() {
                     >
                       {isSubmitting ? "Sending..." : "Submit Message"}
                     </button>
+
+                    {failed && (
+                      <p role="alert" className="text-sm text-red-700">
+                        Sorry, your message wasn’t sent. Please try again, or{" "}
+                        <a
+                          href={`https://wa.me/${WHATSAPP_CONFIG.getNumber()}?text=${encodeURIComponent(formData.message)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold underline"
+                        >
+                          send it on WhatsApp
+                        </a>
+                        .
+                      </p>
+                    )}
                   </form>
                 </>
               )}

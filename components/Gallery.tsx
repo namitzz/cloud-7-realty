@@ -69,7 +69,6 @@ export default function Gallery({ images }: GalleryProps) {
               src={img.url}
               alt={img.alt}
               fill
-              unoptimized
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
             />
@@ -115,7 +114,6 @@ export default function Gallery({ images }: GalleryProps) {
               src={images[index].url}
               alt={images[index].alt}
               fill
-              unoptimized
               priority
               sizes="100vw"
               className="object-contain"

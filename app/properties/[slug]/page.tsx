@@ -2,7 +2,9 @@ import EnquiryFAB from "@/components/EnquiryFAB";
 import Gallery from "@/components/Gallery";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { getAllProperties, getPropertyBySlug } from "@/lib/data";
+import { formatPrice, titleCase } from "@/lib/format";
 import type { Metadata } from "next";
+import { SITE_NAME } from "@/lib/site";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
@@ -16,10 +18,7 @@ interface Props {
    Static params (SAFE)
 ----------------------------------- */
 export async function generateStaticParams() {
-  // ⚠️ IMPORTANT:
-  // This MUST be lightweight.
-  // Do NOT trigger Google Drive here.
-  const properties = await getAllProperties({ slugsOnly: true });
+  const properties = await getAllProperties();
 
   return properties.map((p) => ({
     slug: p.slug,
@@ -42,11 +41,36 @@ export async function generateMetadata(
     };
   }
 
+  const name = titleCase(property.title);
+  const title = `${name} – Cloud Seven Realty`;
+  const description =
+    property.description ||
+    [
+      name,
+      property.location && titleCase(property.location),
+      property.area,
+      formatPrice(property.price),
+    ]
+      .filter(Boolean)
+      .join(" · ") + ". Contact Cloud Seven Realty for details and a site visit.";
+  const url = `/properties/${property.slug}/`;
+  const image = property.images[0]
+    ? `${property.images[0]}&w=1200`
+    : "/og-image.jpg";
+
   return {
-    title: `${property.title} – Cloud Seven Realty`,
-    description:
-      property.description ||
-      `${property.title} available for ${property.status.toLowerCase()}.`,
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      locale: "en_IN",
+      title,
+      description,
+      url,
+      images: [image],
+    },
   };
 }
 
@@ -99,7 +123,7 @@ export default async function PropertyDetailPage({ params }: Props) {
               <div>
                 <div className="text-neutral-300 text-sm mb-1">Price</div>
                 <div className="text-3xl font-bold text-luxury-gold">
-                  {property.price}
+                  {formatPrice(property.price)}
                 </div>
               </div>
 
@@ -155,7 +179,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                 <div>
                   <dt className="text-sm text-neutral-500">Price</dt>
                   <dd className="text-2xl font-bold text-luxury-gold">
-                    {property.price}
+                    {formatPrice(property.price)}
                   </dd>
                 </div>
 
