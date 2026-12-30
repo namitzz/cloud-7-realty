@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import MotionSettings from "@/components/MotionSettings";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SeasonalEffect from "@/components/SeasonalEffect";
@@ -88,15 +89,17 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }}
         />
-        <Navbar />
+        <MotionSettings>
+          <Navbar />
 
-        {/* ✅ Default site background (AUTO) */}
-        <main className="min-h-screen bg-neutral-100">
-          {children}
-        </main>
+          {/* ✅ Default site background (AUTO) */}
+          <main className="min-h-screen bg-neutral-100">
+            {children}
+          </main>
 
-        <Footer />
-        <SeasonalEffect />
+          <Footer />
+          <SeasonalEffect />
+        </MotionSettings>
         <Analytics />
         <SpeedInsights />
       </body>

@@ -1,5 +1,6 @@
 "use client";
 
+import Reveal from "@/components/Reveal";
 import PropertyMap from "@/components/PropertyMap";
 import PropertyCard from "@/components/PropertyCard";
 import { PropertyStatus } from "@/lib/data";
@@ -122,7 +123,9 @@ export default function PropertyGrid({ properties }: { properties: Property[] })
       ) : filtered.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {filtered.map((property, i) => (
-            <PropertyCard key={property.slug} {...property} priority={i < 3} />
+            <Reveal key={property.slug} delay={(i % 3) * 0.08} className="h-full">
+              <PropertyCard {...property} priority={i < 3} />
+            </Reveal>
           ))}
         </div>
       ) : (

@@ -1,5 +1,6 @@
 import PageHeader from "@/components/PageHeader";
 import PropertyMap from "@/components/PropertyMap";
+import Reveal from "@/components/Reveal";
 import { getAllProperties, Property } from "@/lib/data";
 import { STATUS_LABELS, titleCase } from "@/lib/format";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -65,42 +66,47 @@ export default async function AreasPage() {
               const wide = i < 2;
 
               return (
-                <Link
+                <Reveal
                   key={area}
-                  href={`/properties?search=${encodeURIComponent(area)}`}
-                  className={`group relative h-56 overflow-hidden rounded-2xl bg-luxury-navy shadow-sm transition-shadow duration-300 hover:shadow-xl ${
-                    wide ? "lg:col-span-3 lg:h-80" : "lg:col-span-2 lg:h-60"
-                  }`}
+                  delay={(i % 3) * 0.08}
+                  className={wide ? "lg:col-span-3" : "lg:col-span-2"}
                 >
-                  <Image
-                    src={photo}
-                    alt=""
-                    fill
-                    priority={wide}
-                    sizes="(max-width: 640px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                  <Link
+                    href={`/properties?search=${encodeURIComponent(area)}`}
+                    className={`group relative block h-56 overflow-hidden rounded-2xl bg-luxury-navy shadow-sm transition-shadow duration-300 hover:shadow-xl ${
+                      wide ? "lg:h-80" : "lg:h-60"
+                    }`}
+                  >
+                    <Image
+                      src={photo}
+                      alt=""
+                      fill
+                      priority={wide}
+                      sizes="(max-width: 640px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
 
-                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white sm:p-6">
-                    <div>
-                      <h2
-                        className={`font-serif font-bold ${wide ? "text-2xl lg:text-4xl" : "text-2xl"}`}
+                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white sm:p-6">
+                      <div>
+                        <h2
+                          className={`font-serif font-bold ${wide ? "text-2xl lg:text-4xl" : "text-2xl"}`}
+                        >
+                          {area}
+                        </h2>
+                        <p className="mt-1 text-sm text-white/90">
+                          {summary(listings)}
+                        </p>
+                      </div>
+                      <span
+                        aria-hidden
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-luxury-gold text-lg text-luxury-navy transition-transform duration-300 group-hover:translate-x-1"
                       >
-                        {area}
-                      </h2>
-                      <p className="mt-1 text-sm text-white/90">
-                        {summary(listings)}
-                      </p>
+                        →
+                      </span>
                     </div>
-                    <span
-                      aria-hidden
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-luxury-gold text-lg text-luxury-navy transition-transform duration-300 group-hover:translate-x-1"
-                    >
-                      →
-                    </span>
-                  </div>
-                </Link>
+                  </Link>
+                </Reveal>
               );
             })}
           </div>
@@ -117,11 +123,12 @@ export default async function AreasPage() {
           </p>
           <PropertyMap
             properties={properties.map(
-              ({ slug, title, location, price, coverImage }) => ({
+              ({ slug, title, location, price, status, coverImage }) => ({
                 slug,
                 title,
                 location,
                 price,
+                status,
                 coverImage,
               })
             )}

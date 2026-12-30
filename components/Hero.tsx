@@ -86,7 +86,7 @@ export default function Hero() {
         </h1>
 
         {/* Search */}
-        <div className="relative w-full max-w-[750px]">
+        <div className="animate-rise relative w-full max-w-[750px]">
           <input
             type="text"
             placeholder="Search properties, locations, communities..."
@@ -138,7 +138,7 @@ export default function Hero() {
         </div>
 
         {/* Actions */}
-        <div className="mt-6 flex w-full max-w-sm flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row">
+        <div className="animate-rise mt-6 flex w-full max-w-sm flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row [animation-delay:150ms]">
           <a
             href={whatsappLink("Hi, I'm looking for a property. Can you help?")}
             target="_blank"

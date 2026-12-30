@@ -99,14 +99,14 @@ export default async function PropertyDetailPage({ params }: Props) {
   return (
     <>
       {/* HERO */}
-      <section className="relative h-[60vh] min-h-[440px]">
+      <section className="relative overflow-hidden h-[60vh] min-h-[440px]">
         <Image
           src={heroImage}
           alt={name}
           fill
           priority
           sizes="100vw"
-          className="object-cover"
+          className="animate-settle object-cover"
         />
 
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />

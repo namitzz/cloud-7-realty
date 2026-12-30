@@ -3,11 +3,11 @@
 import { Property } from "@/lib/data";
 import { locateArea } from "@/lib/areas";
 import dynamic from "next/dynamic";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 export type MapProperty = Pick<
   Property,
-  "slug" | "title" | "location" | "price" | "coverImage"
+  "slug" | "title" | "location" | "price" | "status" | "coverImage"
 >;
 export type MappedProperty = MapProperty & { position: [number, number] };
 
@@ -37,6 +37,7 @@ export default function PropertyMap({
   properties: MapProperty[];
   className?: string;
 }) {
+  const [showAll, setShowAll] = useState(false);
   const mapped = useMemo(
     () =>
       properties.flatMap((property) => {
@@ -54,13 +55,20 @@ export default function PropertyMap({
     <div>
       {/* "isolate" keeps Leaflet's high z-indexes below the site menu */}
       <div
-        className={`isolate overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-200 ${className}`}
+        className={`relative isolate overflow-hidden rounded-3xl bg-neutral-200 shadow-lg ring-1 ring-black/5 ${className}`}
       >
-        <PropertyMapInner properties={mapped} />
+        <PropertyMapInner properties={mapped} showAll={showAll} />
+        {outside > 0 && (
+          <button
+            onClick={() => setShowAll(!showAll)}
+            className="absolute left-4 top-4 z-[1000] rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-luxury-navy shadow-md transition-colors hover:bg-luxury-navy hover:text-white"
+          >
+            {showAll ? "Back to Srinagar" : `Show all ${mapped.length}`}
+          </button>
+        )}
       </div>
       <p className="mt-3 text-sm text-neutral-600">
         Circles show the general area, not the exact address.
-        {outside > 0 && ` Zoom out to see ${outside} more further away.`}
         {missing > 0 &&
           ` ${missing} ${missing === 1 ? "property is" : "properties are"} not on the map yet.`}
       </p>

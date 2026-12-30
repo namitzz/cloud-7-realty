@@ -118,19 +118,82 @@
   }
 }
 /* ===== Property map ===== */
-.map-property {
+/* Soften the street map so the properties stand out */
+.property-map .leaflet-tile-pane {
+  filter: grayscale(0.75) sepia(0.12) brightness(1.06) contrast(0.88);
+}
+.property-map {
+  font-family: var(--font-inter);
+}
+.map-pin {
   @apply relative h-full w-full cursor-pointer;
+  animation: pin-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
 }
 /* !important: Leaflet resets the size of images inside markers */
-.map-property img {
-  @apply !h-full !w-full rounded-full border-[3px] border-white bg-neutral-200 object-cover shadow-lg transition-transform duration-200;
+.map-pin-photo {
+  @apply relative !h-full !w-full rounded-full border-[3px] border-white bg-neutral-200 object-cover shadow-lg transition-transform duration-200;
 }
-.map-property:hover img {
-  transform: scale(1.08);
+.map-pin:hover .map-pin-photo {
+  transform: scale(1.1);
 }
-.map-property span {
+.map-pin-price {
   @apply absolute left-1/2 top-full -mt-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-luxury-navy px-2 py-0.5 text-[11px] font-semibold text-white shadow;
 }
-.map-cluster {
-  @apply flex h-full w-full items-center justify-center rounded-full border-[3px] border-white bg-luxury-gold text-lg font-bold text-luxury-navy shadow-lg;
+.map-group-count {
+  @apply pointer-events-none absolute -right-1.5 -top-1.5 flex h-7 min-w-7 items-center justify-center rounded-full border-2 border-white bg-luxury-gold px-1 text-sm font-bold text-luxury-navy shadow;
+}
+/* A second ring behind a group, like a small stack of photos */
+.map-group::before {
+  content: "";
+  @apply absolute -inset-1.5 rounded-full bg-white/70 shadow-md;
+}
+.leaflet-tooltip.map-tooltip {
+  @apply overflow-hidden rounded-2xl border-0 p-0 shadow-xl;
+}
+.map-card {
+  @apply w-56 whitespace-normal bg-white;
+}
+.property-map .map-card-photo {
+  @apply !h-28 !w-full object-cover;
+}
+.map-card-text {
+  @apply p-3;
+}
+.map-card-meta {
+  @apply text-xs text-neutral-500;
+}
+.map-card-title {
+  @apply mt-0.5 text-sm font-semibold leading-snug text-luxury-navy;
+}
+.map-card-price {
+  @apply mt-1 text-sm font-bold text-luxury-darkGold;
+}
+.property-map .leaflet-control-zoom {
+  @apply overflow-hidden rounded-xl border-0 shadow-md;
+}
+.property-map .leaflet-control-zoom a {
+  @apply flex h-10 w-10 items-center justify-center text-luxury-navy;
+}
+.property-map .leaflet-control-attribution {
+  @apply bg-white/70 text-[10px];
+}
+
+/* ===== Entrance animations ===== */
+.animate-rise {
+  animation: rise 0.8s ease-out backwards;
+}
+.animate-settle {
+  animation: settle 7s ease-out backwards;
+}
+@keyframes pin-in {
+  from { opacity: 0; transform: scale(0.4); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+}
+@keyframes settle {
+  from { transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-pin, .animate-rise, .animate-settle { animation: none; }
 }

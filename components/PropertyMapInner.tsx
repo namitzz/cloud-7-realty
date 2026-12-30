@@ -1,7 +1,7 @@
 "use client";
 
 import { MappedProperty, mainCluster } from "@/components/PropertyMap";
-import { formatPrice, titleCase } from "@/lib/format";
+import { formatPrice, STATUS_LABELS, titleCase } from "@/lib/format";
 import imageLoader from "@/lib/imageLoader";
 import L from "leaflet";
 import "leaflet.markercluster";
@@ -10,25 +10,67 @@ import "leaflet/dist/leaflet.css";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-const CIRCLE = 60;
+const CIRCLE = 56;
 
-/** Round photo with the price underneath. Built as DOM so text is never parsed as HTML. */
-function propertyIcon(property: MappedProperty) {
-  const wrap = document.createElement("div");
-  wrap.className = "map-property";
+// Built as DOM nodes so text from the sheet is never parsed as HTML
+function element(tag: string, className: string, text = "") {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.textContent = text;
+  return node;
+}
+
+function photo(property: MappedProperty, className: string) {
   const img = document.createElement("img");
-  img.src = imageLoader({ src: property.coverImage, width: 256 });
+  img.src = imageLoader({ src: property.coverImage, width: 480 });
   img.alt = "";
-  const price = document.createElement("span");
-  price.textContent = formatPrice(property.price);
-  wrap.append(img, price);
-  return L.divIcon({ html: wrap, className: "", iconSize: [CIRCLE, CIRCLE] });
+  img.className = className;
+  return img;
+}
+
+/** Round photo with the price underneath. */
+function propertyIcon(property: MappedProperty) {
+  const pin = element("div", "map-pin");
+  pin.append(
+    photo(property, "map-pin-photo"),
+    element("span", "map-pin-price", formatPrice(property.price))
+  );
+  return L.divIcon({ html: pin, className: "", iconSize: [CIRCLE, CIRCLE] });
+}
+
+/** Stack of properties: one photo with the number on top. */
+function groupIcon(properties: MappedProperty[]) {
+  const pin = element("div", "map-pin map-group");
+  pin.append(
+    photo(properties[0], "map-pin-photo"),
+    element("span", "map-group-count", String(properties.length))
+  );
+  return L.divIcon({ html: pin, className: "", iconSize: [CIRCLE, CIRCLE] });
+}
+
+/** Shown when pointing at a property with a mouse. */
+function previewCard(property: MappedProperty) {
+  const card = element("div", "map-card");
+  const text = element("div", "map-card-text");
+  text.append(
+    element(
+      "p",
+      "map-card-meta",
+      `${STATUS_LABELS[property.status]} · ${titleCase(property.location)}`
+    ),
+    element("p", "map-card-title", titleCase(property.title)),
+    element("p", "map-card-price", formatPrice(property.price))
+  );
+  card.append(photo(property, "map-card-photo"), text);
+  return card;
 }
 
 export default function PropertyMapInner({
   properties,
+  showAll,
 }: {
   properties: MappedProperty[];
+  showAll: boolean;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
@@ -36,7 +78,11 @@ export default function PropertyMapInner({
 
   useEffect(() => {
     // Wheel zoom is off so the map doesn't catch people scrolling the page
-    const instance = L.map(container.current!, { scrollWheelZoom: false });
+    const instance = L.map(container.current!, {
+      scrollWheelZoom: false,
+      zoomControl: false,
+    });
+    L.control.zoom({ position: "bottomright" }).addTo(instance);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 17,
       attribution:
@@ -50,38 +96,59 @@ export default function PropertyMapInner({
   }, []);
 
   useEffect(() => {
-    if (!map.current || !properties.length) return;
+    const instance = map.current;
+    if (!instance || !properties.length) return;
 
-    // Nearby properties merge into a numbered circle; clicking it zooms in,
-    // and properties sharing one area fan out so each can be clicked.
+    // Nearby properties merge into one circle; clicking it zooms in, and
+    // properties sharing one area fan out so each can be clicked.
+    const byMarker = new Map<L.Marker, MappedProperty>();
     const cluster = L.markerClusterGroup({
       showCoverageOnHover: false,
-      maxClusterRadius: 50,
+      maxClusterRadius: 58,
       spiderfyDistanceMultiplier: 2.4,
+      spiderLegPolylineOptions: { weight: 1.5, color: "#1E293B", opacity: 0.35 },
       iconCreateFunction: (group) =>
-        L.divIcon({
-          html: `<div class="map-cluster">${group.getChildCount()}</div>`,
-          className: "",
-          iconSize: [52, 52],
-        }),
+        groupIcon(group.getAllChildMarkers().map((marker) => byMarker.get(marker)!)),
     });
 
+    const canHover = window.matchMedia("(hover: hover)").matches;
     for (const property of properties) {
-      const name = titleCase(property.title);
-      L.marker(property.position, { icon: propertyIcon(property), title: name, alt: name })
-        .on("click", () => router.push(`/properties/${property.slug}`))
-        .addTo(cluster);
+      const marker = L.marker(property.position, {
+        icon: propertyIcon(property),
+        alt: titleCase(property.title),
+        riseOnHover: true,
+      }).on("click", () => router.push(`/properties/${property.slug}`));
+      if (canHover) {
+        marker.bindTooltip(previewCard(property), {
+          direction: "top",
+          offset: [0, -CIRCLE / 2 - 4],
+          opacity: 1,
+          className: "map-tooltip",
+        });
+      }
+      byMarker.set(marker, property);
+      cluster.addLayer(marker);
     }
 
-    map.current.fitBounds(L.latLngBounds(mainCluster(properties).map((p) => p.position)), {
-      padding: [50, 50],
-      maxZoom: 14,
+    // The map needs a view before clusters can be added
+    instance.fitBounds(L.latLngBounds(properties.map((p) => p.position)), {
+      animate: false,
     });
-    cluster.addTo(map.current);
+    cluster.addTo(instance);
     return () => {
       cluster.remove();
     };
   }, [properties, router]);
 
-  return <div ref={container} className="h-full w-full" />;
+  useEffect(() => {
+    if (!properties.length) return;
+    const shown = showAll ? properties : mainCluster(properties);
+    map.current?.fitBounds(L.latLngBounds(shown.map((p) => p.position)), {
+      paddingTopLeft: [48, 64],
+      paddingBottomRight: [64, 72],
+      maxZoom: 14,
+    });
+  }, [properties, showAll]);
+
+  return <div ref={container} className="property-map h-full w-full" />;
 }
