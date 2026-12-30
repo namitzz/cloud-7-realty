@@ -61,8 +61,8 @@ export default function Hero() {
         />
       </video>
 
-      {/* 🌫 Readability overlay */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/75" />
+      {/* 🌫 Mobile readability overlay */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/80 sm:hidden" />
 
       {/* 🧭 Logo */}
       <div className="absolute top-6 left-1/2 z-30 -translate-x-1/2">
@@ -79,13 +79,11 @@ export default function Hero() {
       </div>
 
       {/* 🔍 Content */}
-      <div className="relative z-20 flex w-full flex-col items-center px-4 pt-24 pb-10 text-center">
-        <h1 className="max-w-4xl text-4xl font-serif font-bold leading-tight sm:text-6xl lg:text-7xl">
-          Find your place in <span className="text-luxury-gold">Kashmir</span>
+      <div className="relative z-20 mt-28 flex w-full flex-col items-center px-4 text-center sm:mt-36">
+        {/* Hidden: the desktop video shows the name and slogan near the top */}
+        <h1 className="sr-only">
+          Cloud Seven Realty: property for sale and rent in Srinagar, Kashmir
         </h1>
-        <p className="mb-8 mt-4 max-w-2xl text-base text-white/90 sm:mb-10 sm:text-xl">
-          Homes, land and commercial property in Srinagar and beyond
-        </p>
 
         {/* Search */}
         <div className="relative w-full max-w-[750px]">
@@ -98,7 +96,7 @@ export default function Hero() {
             aria-label="Search properties"
             className="
               w-full rounded-full
-              bg-neutral-900/70 sm:bg-white/20
+              bg-neutral-900/70 sm:bg-neutral-900/50
               backdrop-blur-md
               px-6 sm:px-8
               py-3 sm:py-4
@@ -152,7 +150,7 @@ export default function Hero() {
           </a>
           <Link
             href="/properties"
-            className="btn border border-white/60 text-white hover:bg-white hover:text-luxury-navy"
+            className="btn border border-white/60 bg-black/50 text-white hover:bg-white hover:text-luxury-navy"
           >
             View properties
           </Link>
