@@ -2,7 +2,7 @@ import EnquiryFAB from "@/components/EnquiryFAB";
 import Gallery from "@/components/Gallery";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { getAllProperties, getPropertyBySlug } from "@/lib/data";
-import { formatPrice, titleCase } from "@/lib/format";
+import { formatArea, formatPrice, STATUS_LABELS, titleCase } from "@/lib/format";
 import type { Metadata } from "next";
 import { SITE_NAME } from "@/lib/site";
 import Image from "next/image";
@@ -48,7 +48,7 @@ export async function generateMetadata(
     [
       name,
       property.location && titleCase(property.location),
-      property.area,
+      property.area && formatArea(property.area),
       formatPrice(property.price),
     ]
       .filter(Boolean)
@@ -83,10 +83,12 @@ export default async function PropertyDetailPage({ params }: Props) {
 
   if (!property) notFound();
 
+  const name = titleCase(property.title);
+
   const galleryImages =
     property.images?.map((url, i) => ({
       url,
-      alt: `${property.title} – Image ${i + 1}`,
+      alt: `${name} – Image ${i + 1}`,
     })) ?? [];
 
   const heroImage =
@@ -97,10 +99,10 @@ export default async function PropertyDetailPage({ params }: Props) {
   return (
     <>
       {/* HERO */}
-      <section className="relative h-[65vh] min-h-[520px]">
+      <section className="relative h-[60vh] min-h-[440px]">
         <Image
           src={heroImage}
-          alt={property.title}
+          alt={name}
           fill
           priority
           sizes="100vw"
@@ -112,12 +114,15 @@ export default async function PropertyDetailPage({ params }: Props) {
         <div className="relative h-full flex items-end">
           <div className="container-custom pb-14 text-white">
             <span className="inline-block mb-4 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur text-sm font-medium">
-              {property.status}
+              {STATUS_LABELS[property.status]}
             </span>
 
-            <h1 className="max-w-4xl text-4xl sm:text-5xl lg:text-6xl font-serif font-bold leading-tight mb-6">
-              {property.title}
+            <h1 className="max-w-4xl text-3xl sm:text-5xl font-serif font-bold leading-tight mb-2">
+              {name}
             </h1>
+            <p className="mb-6 text-lg text-white/90">
+              {titleCase(property.location)}
+            </p>
 
             <div className="flex flex-wrap gap-10 text-lg">
               <div>
@@ -130,7 +135,7 @@ export default async function PropertyDetailPage({ params }: Props) {
               <div>
                 <div className="text-neutral-300 text-sm mb-1">Size</div>
                 <div className="text-xl font-semibold">
-                  {property.area}
+                  {property.area ? formatArea(property.area) : "On request"}
                 </div>
               </div>
             </div>
@@ -139,7 +144,10 @@ export default async function PropertyDetailPage({ params }: Props) {
       </section>
 
       {/* CONTENT */}
-      <div className="container-custom py-14 sm:py-20">
+      <div className="container-custom py-8 sm:py-16">
+        {/* Phones: reachable before the gallery */}
+        <WhatsAppButton propertyTitle={name} className="mb-10 lg:hidden" />
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-14">
           <div className="lg:col-span-2 space-y-16">
             <section>
@@ -186,19 +194,19 @@ export default async function PropertyDetailPage({ params }: Props) {
                 <div>
                   <dt className="text-sm text-neutral-500">Status</dt>
                   <dd className="font-medium text-lg">
-                    {property.status}
+                    {STATUS_LABELS[property.status]}
                   </dd>
                 </div>
 
                 <div>
                   <dt className="text-sm text-neutral-500">Size</dt>
                   <dd className="font-medium text-lg">
-                    {property.area}
+                    {property.area ? formatArea(property.area) : "On request"}
                   </dd>
                 </div>
               </dl>
 
-              <WhatsAppButton propertyTitle={property.title} />
+              <WhatsAppButton propertyTitle={name} />
             </div>
           </aside>
         </div>

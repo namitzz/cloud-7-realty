@@ -1,6 +1,7 @@
 "use client";
 
 import { WHATSAPP_CONFIG } from "@/lib/config";
+import { titleCase } from "@/lib/format";
 import { submitEnquiry } from "@/lib/submitEnquiry";
 import { useState } from "react";
 
@@ -101,7 +102,7 @@ export default function EnquiryModal({
             <>
               <h3 className="font-bold text-xl mb-2">
                 {propertyTitle
-                  ? `Enquire about ${propertyTitle}`
+                  ? `Enquire about ${titleCase(propertyTitle)}`
                   : "Get in Touch"}
               </h3>
               <p className="text-sm text-neutral-600 mb-4">

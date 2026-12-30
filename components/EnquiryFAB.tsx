@@ -1,5 +1,6 @@
 "use client";
 
+import { titleCase } from "@/lib/format";
 import { useState } from "react";
 import EnquiryModal from "./EnquiryModal";
 
@@ -45,7 +46,7 @@ export default function EnquiryFAB({
           className="absolute right-full mr-3 px-3 py-1.5 bg-neutral-900 text-white text-sm rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
         >
           {propertyTitle
-            ? `Enquire about ${propertyTitle}`
+            ? `Enquire about ${titleCase(propertyTitle)}`
             : "Get in Touch"}
         </span>
       </button>

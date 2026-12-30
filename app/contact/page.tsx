@@ -1,5 +1,6 @@
 "use client";
 
+import PageHeader from "@/components/PageHeader";
 import { WHATSAPP_CONFIG } from "@/lib/config";
 import { submitEnquiry } from "@/lib/submitEnquiry";
 import { useState } from "react";
@@ -35,20 +36,11 @@ export default function ContactPage() {
 
   return (
     <>
-      {/* Header */}
-      <div className="bg-neutral-50 py-14">
-        <div className="container-custom">
-          <div className="mb-3 text-sm text-neutral-500">
-            Home <span className="mx-2">/</span> Contact
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold mb-3">
-            Get in Touch
-          </h1>
-          <p className="text-lg text-neutral-600 max-w-2xl">
-            Speak with our team for verified properties and on-ground support.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        crumb="Contact"
+        title="Get in Touch"
+        description="Speak with our team for verified properties and on-ground support."
+      />
 
       {/* Content */}
       <section className="py-14">

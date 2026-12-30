@@ -1,3 +1,4 @@
+import PageHeader from "@/components/PageHeader";
 import PropertyGrid from "@/components/Propertygrid";
 import TrustStrip from "@/components/TrustStrip";
 import { getAllProperties } from "@/lib/data";
@@ -17,25 +18,11 @@ export default async function PropertiesPage() {
 
   return (
     <>
-      {/* Page Header */}
-      <header className="bg-neutral-50 py-12 sm:py-16 border-b border-neutral-200">
-        <div className="container-custom">
-          <nav className="mb-4 text-sm text-neutral-500">
-            <span>Home</span>
-            <span className="mx-2">/</span>
-            <span className="text-neutral-800">Properties</span>
-          </nav>
-
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold mb-4">
-            Properties
-          </h1>
-
-          <p className="text-lg text-neutral-600 max-w-2xl">
-            Explore verified properties available for purchase, rent, or
-            long-term investment.
-          </p>
-        </div>
-      </header>
+      <PageHeader
+        crumb="Properties"
+        title="Properties"
+        description="Verified homes, land and commercial property for sale and rent."
+      />
 
       {/* Properties Grid + Filters */}
       <section className="py-10 sm:py-14">

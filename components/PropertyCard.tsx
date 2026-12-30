@@ -1,111 +1,82 @@
 import { PropertyStatus } from "@/lib/data";
-import { formatPrice } from "@/lib/format";
+import { formatArea, formatPrice, STATUS_LABELS, titleCase } from "@/lib/format";
+import { propertyMessage, whatsappLink } from "@/lib/whatsapp";
 import Image from "next/image";
 import Link from "next/link";
+import { FaWhatsapp } from "react-icons/fa";
 
 export interface PropertyCardProps {
   slug: string;
   title: string;
-  subtitle?: string;
   price: string;
-  size?: string;
   area?: string;
   location: string;
   status: PropertyStatus;
   images?: string[];
-  imageUrl?: string;
   coverImage?: string;
+  priority?: boolean;
 }
 
 export default function PropertyCard({
   slug,
   title,
-  subtitle,
   price,
-  size,
   area,
   location,
   status,
   images,
-  imageUrl,
   coverImage,
+  priority,
 }: PropertyCardProps) {
-  const displaySize = size || area || "";
-  const displayImage =
-    images?.[0] || imageUrl || coverImage || "/placeholder.jpg";
-
-  const statusColors: Record<PropertyStatus, string> = {
-    Buy: "bg-green-500",
-    Rent: "bg-blue-500",
-    Land: "bg-amber-500",
-  };
+  const name = titleCase(title);
 
   return (
-    <Link
-      href={`/properties/${slug}`}
-      className="group block rounded-2xl overflow-hidden bg-white
-        border border-luxury-gold/10 transition-all duration-300
-        hover:border-luxury-gold/30 hover:shadow-xl"
-    >
-      {/* Image */}
-      <div className="relative aspect-[3/2] overflow-hidden bg-neutral-200">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl">
+      <div className="relative aspect-[4/3] overflow-hidden bg-neutral-200">
         <Image
-          src={displayImage}
-          alt={title}
+          src={images?.[0] || coverImage || "/placeholder.jpg"}
+          alt={name}
           fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          priority={priority}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
-
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-
-        <div className="absolute top-4 left-4 flex gap-2 pointer-events-none">
-          <span className="px-3 py-1 text-xs rounded-full bg-white/90 text-luxury-navy font-medium">
-            {location}
-          </span>
-          <span
-            className={`px-3 py-1 text-xs rounded-full text-white font-medium ${statusColors[status]}`}
-          >
-            {status}
-          </span>
-        </div>
+        <span className="absolute left-4 top-4 rounded-full bg-luxury-navy/90 px-3 py-1 text-xs font-semibold text-white">
+          {STATUS_LABELS[status]}
+        </span>
       </div>
 
-      {/* Content */}
-      <div className="p-5 sm:p-6">
-        <div className="flex items-center gap-3 mb-3">
-          <span className="font-bold text-2xl sm:text-3xl text-luxury-gold">
-            {formatPrice(price)}
-          </span>
-          {displaySize && (
-            <>
-              <span className="text-neutral-400">•</span>
-              <span className="text-neutral-600 text-sm">
-                {displaySize}
-              </span>
-            </>
-          )}
-        </div>
-
-        <h3 className="text-lg sm:text-xl font-serif font-semibold line-clamp-2 mb-2 group-hover:text-luxury-gold transition-colors">
-          {title}
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <p className="mb-1 text-sm text-neutral-500">
+          {titleCase(location)}
+          {area && ` · ${formatArea(area)}`}
+        </p>
+        <h3 className="mb-3 text-xl font-serif font-semibold leading-snug">
+          {/* The link covers the whole card; WhatsApp sits above it */}
+          <Link
+            href={`/properties/${slug}`}
+            className="transition-colors after:absolute after:inset-0 group-hover:text-luxury-darkGold"
+          >
+            {name}
+          </Link>
         </h3>
 
-        {subtitle && (
-          <p className="text-sm text-neutral-600 line-clamp-2 mb-4">
-            {subtitle}
-          </p>
-        )}
-
-        <div className="flex gap-3">
-          <span className="btn btn-primary flex-1 text-sm pointer-events-none">
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-neutral-100 pt-4">
+          <span className="text-lg font-bold text-luxury-navy">
+            {formatPrice(price)}
+          </span>
+          <a
+            href={whatsappLink(propertyMessage(name))}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Enquire about ${name} on WhatsApp`}
+            className="relative z-10 inline-flex shrink-0 items-center gap-2 rounded-xl bg-green-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green-800"
+          >
+            <FaWhatsapp className="h-4 w-4" aria-hidden />
             Enquire
-          </span>
-          <span className="btn btn-ghost flex-1 text-sm pointer-events-none">
-            Details
-          </span>
+          </a>
         </div>
       </div>
-    </Link>
+    </article>
   );
 }

@@ -24,7 +24,7 @@ export default function PrivacyPage() {
         },
         {
           heading: "Where it is stored",
-          body: "Messages sent through this website are stored in Google Sheets. The website is hosted by Vercel. If you contact us on WhatsApp, WhatsApp's own privacy policy also applies.",
+          body: "Messages sent through this website are stored in Google Sheets. The website is hosted by Vercel. If you contact us on WhatsApp, WhatsApp's own privacy policy also applies. Our property maps load from OpenStreetMap, which receives your IP address when a map is shown.",
         },
         {
           heading: "Website statistics",

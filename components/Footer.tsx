@@ -48,7 +48,7 @@ export default function Footer() {
                   aria-label={label}
                   className="group relative flex h-9 w-9 items-center justify-center rounded-full border border-white/20 transition hover:border-luxury-gold"
                 >
-                  <Icon className="text-white transition duration-500 group-hover:text-luxury-gold group-hover:rotate-[360deg]" />
+                  <Icon className="text-white transition group-hover:text-luxury-gold" />
                   <span className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 blur-md bg-luxury-gold/20 transition" />
                 </a>
               ))}

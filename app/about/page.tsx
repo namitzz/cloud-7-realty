@@ -1,3 +1,4 @@
+import PageHeader from "@/components/PageHeader";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -10,20 +11,11 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      {/* Header */}
-      <div className="bg-neutral-50 py-12 sm:py-16">
-        <div className="container-custom">
-          <div className="mb-4 text-sm text-neutral-600">
-            <span>Home</span> <span className="mx-2">/</span> <span>About</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold mb-4">
-            About Cloud Seven Realty
-          </h1>
-          <p className="text-lg text-neutral-600 max-w-2xl">
-            Your trusted partner in finding the perfect property
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        crumb="About"
+        title="About Cloud Seven Realty"
+        description="Your trusted partner in finding the perfect property"
+      />
 
       {/* Main Content */}
       <section className="py-12 sm:py-16">

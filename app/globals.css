@@ -33,7 +33,7 @@
   }
 
   .btn-primary {
-    @apply bg-gradient-to-r from-luxury-gold to-luxury-darkGold text-white hover:shadow-luxury hover:scale-105 shadow-md;
+    @apply bg-gradient-to-r from-luxury-gold to-luxury-darkGold text-white hover:shadow-luxury shadow-md;
   }
 
   .btn-ghost {
@@ -116,4 +116,21 @@
   .animate-fade-in {
     animation: none;
   }
+}
+/* ===== Property map ===== */
+.map-property {
+  @apply relative h-full w-full cursor-pointer;
+}
+/* !important: Leaflet resets the size of images inside markers */
+.map-property img {
+  @apply !h-full !w-full rounded-full border-[3px] border-white bg-neutral-200 object-cover shadow-lg transition-transform duration-200;
+}
+.map-property:hover img {
+  transform: scale(1.08);
+}
+.map-property span {
+  @apply absolute left-1/2 top-full -mt-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-luxury-navy px-2 py-0.5 text-[11px] font-semibold text-white shadow;
+}
+.map-cluster {
+  @apply flex h-full w-full items-center justify-center rounded-full border-[3px] border-white bg-luxury-gold text-lg font-bold text-luxury-navy shadow-lg;
 }

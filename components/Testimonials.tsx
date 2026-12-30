@@ -30,7 +30,7 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section className="relative py-24 sm:py-32 bg-gradient-to-br from-luxury-navy via-luxury-slate to-luxury-navy text-white overflow-hidden">
+    <section className="relative py-16 sm:py-24 bg-gradient-to-br from-luxury-navy via-luxury-slate to-luxury-navy text-white overflow-hidden">
       {/* Enhanced background pattern */}
       <div className="absolute inset-0">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-luxury-gold/10 rounded-full blur-3xl"></div>
@@ -46,14 +46,14 @@ export default function Testimonials() {
           whileInView="show"
           viewport={{ once: true, margin: "-100px" }}
           variants={fadeUp}
-          className="text-center mb-20"
+          className="text-center mb-14"
         >
           <div className="inline-block mb-4">
             <span className="text-luxury-gold text-sm font-bold tracking-[0.25em] uppercase">
               Success Stories
             </span>
           </div>
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold mb-4">
             What Our <span className="text-luxury-gold">Clients</span> Say
           </h2>
           <p className="text-neutral-300 text-lg max-w-2xl mx-auto">
@@ -72,7 +72,7 @@ export default function Testimonials() {
             <motion.div
               key={testimonial.id}
               variants={fadeUp}
-              className="group relative bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-luxury-gold/20 hover:border-luxury-gold/50 hover:bg-white/15 transition-all duration-500 hover:scale-105 hover:shadow-luxury"
+              className="group relative bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-luxury-gold/20 hover:border-luxury-gold/50 hover:bg-white/15 transition-all duration-500"
             >
               {/* Quote icon with gradient */}
               <div className="absolute -top-4 -left-4 w-16 h-16 bg-gradient-to-br from-luxury-gold to-luxury-darkGold rounded-full flex items-center justify-center shadow-luxury">

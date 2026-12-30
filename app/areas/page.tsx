@@ -1,3 +1,4 @@
+import PageHeader from "@/components/PageHeader";
 import { getAllProperties } from "@/lib/data";
 import { titleCase } from "@/lib/format";
 import type { Metadata } from "next";
@@ -27,20 +28,11 @@ export default async function AreasPage() {
 
   return (
     <>
-      {/* Header */}
-      <div className="bg-neutral-50 py-12 sm:py-16">
-        <div className="container-custom">
-          <div className="mb-4 text-sm text-neutral-600">
-            <span>Home</span> <span className="mx-2">/</span> <span>Areas</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold mb-4">
-            Explore Areas
-          </h1>
-          <p className="text-lg text-neutral-600 max-w-2xl">
-            Choose an area to see what we currently have available there.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        crumb="Areas"
+        title="Explore Areas"
+        description="Choose an area to see what we currently have available there."
+      />
 
       {/* Content */}
       <section className="py-12 sm:py-16">
