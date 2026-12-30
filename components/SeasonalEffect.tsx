@@ -5,8 +5,8 @@ import { useEffect, useRef } from "react";
 
 type Season = "snow" | "rain" | "sun";
 
-const DURATION = 10_000;
-const FADE = 1_500;
+const DURATION = 5_000;
+const FADE = 1_000;
 
 /** Follows Kashmir's usual seasons, not the live weather. */
 function currentSeason(): Season {
