@@ -1,6 +1,7 @@
 "use client";
 
 import { WHATSAPP_CONFIG } from "@/lib/config";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 import { useState } from "react";
 
 interface EnquiryModalProps {
@@ -9,9 +10,6 @@ interface EnquiryModalProps {
   propertyTitle: string;
   propertySlug: string;
 }
-
-const APPS_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbxG41Ylvokaf3DAhuBoE_QCG1URI0mbVXoMsWqLnU-AIDUQhGHfcSx8CVvG-R4U1iL2/exec";
 
 export default function EnquiryModal({
   isOpen,
@@ -33,17 +31,11 @@ export default function EnquiryModal({
     setFailed(false);
 
     try {
-      await fetch(APPS_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors", // REQUIRED for Apps Script
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8",
-        },
-        body: JSON.stringify({
-          name: formData.name,
-          phone: formData.phone,
-          property: propertyTitle || propertySlug,
-        }),
+      await submitEnquiry({
+        type: "property",
+        name: formData.name,
+        phone: formData.phone,
+        property: propertyTitle || propertySlug,
       });
 
       setSubmitted(true);

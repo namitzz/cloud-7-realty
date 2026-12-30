@@ -1,6 +1,7 @@
 "use client";
 
 import { WHATSAPP_CONFIG } from "@/lib/config";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 import { useState } from "react";
 
 export default function ContactPage() {
@@ -20,15 +21,7 @@ export default function ContactPage() {
     setFailed(false);
 
     try {
-      const res = await fetch("/api/lead/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...formData,
-        }),
-      });
-
-      if (!res.ok) throw new Error(`Lead API returned ${res.status}`);
+      await submitEnquiry({ type: "contact", ...formData });
 
       setSubmitted(true);
       setFormData({ name: "", email: "", phone: "", message: "" });
